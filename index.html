@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>شاشتي — مشغّل IPTV</title>
+<meta name="description" content="مشغّل IPTV عربي: قنوات مباشرة، أفلام، ومسلسلات من مصدرك الخاص (M3U أو Xtream Codes).">
+<meta name="theme-color" content="#07080d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="شاشتي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+  <main id="screens">
+    <section id="screen-setup" class="screen" data-screen="setup"></section>
+    <section id="screen-home" class="screen" data-screen="home"></section>
+    <section id="screen-live" class="screen" data-screen="live"></section>
+    <section id="screen-movies" class="screen" data-screen="movies"></section>
+    <section id="screen-series" class="screen" data-screen="series"></section>
+    <section id="screen-detail" class="screen" data-screen="detail"></section>
+    <section id="screen-settings" class="screen" data-screen="settings"></section>
+  </main>
+
+  <nav id="tabbar" hidden>
+    <button data-go="home" class="tab">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button data-go="live" class="tab">
+      <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2.5"/><path d="M8 2.5 12 6l4-3.5"/></svg>
+      <span>تلفزيون</span>
+    </button>
+    <button data-go="movies" class="tab">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M2.5 9h4.5M2.5 15h4.5M17 9h4.5M17 15h4.5"/></svg>
+      <span>أفلام</span>
+    </button>
+    <button data-go="series" class="tab">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2.5"/><path d="M6 3h12M8 12h8M8 16h5"/></svg>
+      <span>مسلسلات</span>
+    </button>
+    <button data-go="settings" class="tab">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.2 4.2l1.9 1.9M17.9 17.9l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.2 19.8l1.9-1.9M17.9 6.1l1.9-1.9"/></svg>
+      <span>إعدادات</span>
+    </button>
+  </nav>
+</div>
+
+<div id="player" class="player" hidden>
+  <video id="video" playsinline webkit-playsinline controls preload="metadata"></video>
+  <div class="player-top">
+    <button id="pback" class="round-btn" aria-label="رجوع">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="player-meta"><b id="ptitle"></b><small id="psub"></small></div>
+    <button id="pfav" class="round-btn" aria-label="مفضلة">
+      <svg viewBox="0 0 24 24"><path d="m12 3.6 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9z"/></svg>
+    </button>
+  </div>
+  <div id="pspin" class="player-spin" hidden><span class="spinner"></span></div>
+  <div id="perr" class="player-err" hidden></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="demo.js"></script>
+<script src="app.js"></script>
+<script src="views.js"></script>
+</body>
+</html>
