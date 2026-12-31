@@ -89,7 +89,7 @@ function sourceLabel() {
 
 /* ---------------- catalog normalising ---------------- */
 function normLive(x) {
-  return { id: String(x.id), name: x.name || 'قناة', group: x.group || 'قنوات', logo: x.logo || '', url: x.url, desc: x.desc || '' };
+  return { id: String(x.id), name: x.name || 'قناة', group: x.group || 'قنوات', logo: x.logo || '', url: x.url, desc: x.desc || '', code: x.code || '', c1: x.c1, c2: x.c2, c3: x.c3 };
 }
 function normMovie(x) {
   return { id: String(x.id), name: x.name || 'فيلم', en: x.en || '', year: x.year || '', genre: x.genre || 'عام', poster: x.poster || '', url: x.url, desc: x.desc || '', rating: x.rating || '' };

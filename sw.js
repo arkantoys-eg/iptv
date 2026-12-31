@@ -1,5 +1,5 @@
 /* شاشتي — service worker: app shell offline, streams untouched */
-const CACHE = 'shashti-v1';
+const CACHE = 'shashti-v2';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './views.js', './demo.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -21,10 +21,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   e.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+    fetch(req).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
       return res;
-    }).catch(() => hit))
+    }).catch(() => caches.match(req))
   );
 });
